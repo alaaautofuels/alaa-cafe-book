@@ -29,12 +29,17 @@
       });
     }
     const accountRows = transactions.filter(row => row.account === selected).sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
+    const isUpiStatement = selected === 'UPI Account';
     const within = date => (!from || date >= from) && (!to || date <= to);
     const opening = amount(accountRows.filter(row => from && row.date < from).reduce((sum, row) => sum + row.debit - row.credit, 0));
     let balance = opening, debit = 0, credit = 0;
     const rows = accountRows.filter(row => within(row.date)).map(row => {
-      debit = amount(debit + row.debit); credit = amount(credit + row.credit); balance = amount(balance + row.debit - row.credit);
-      return { ...row, balance };
+      const displayedDebit = isUpiStatement ? row.credit : row.debit;
+      const displayedCredit = isUpiStatement ? row.debit : row.credit;
+      debit = amount(debit + displayedDebit);
+      credit = amount(credit + displayedCredit);
+      balance = amount(balance + (isUpiStatement ? displayedCredit - displayedDebit : displayedDebit - displayedCredit));
+      return { ...row, debit: displayedDebit, credit: displayedCredit, balance };
     });
     return { account: selected, opening, debit, credit, closing: balance, rows: typeFilter ? rows.filter(row => row.type === typeFilter) : rows };
   }
