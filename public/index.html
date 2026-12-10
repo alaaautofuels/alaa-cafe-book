@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://zhshcpkgvijbznetfseu.supabase.co" crossorigin>
-<link rel="preload" href="/accounting.js?v=20261126-bill-order" as="script">
+<link rel="preload" href="/accounting.js?v=20261210-upi-ledger" as="script">
 <link rel="preload" href="/vendor/supabase-2.118.0.js" as="script" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ALAA CAFE">
@@ -144,7 +144,7 @@ body.authenticated #forgotPassword,body.authenticated #resendConfirmation,body.l
 <p class="foot">☕ <span id="cafeFooterName">ALAA CAFE, CHAPPANANGADI</span></p>
 </div></main>
 <dialog id="ledgerVoidDialog" aria-labelledby="ledgerVoidTitle"><h2 id="ledgerVoidTitle">Delete transaction?</h2><p id="ledgerVoidSummary"></p><p>All postings for this transaction will be reversed in the balances. Its history will be retained.</p><div><button type="button" id="ledgerVoidCancel" autofocus>Cancel</button> <button type="button" id="ledgerVoidConfirm">Void voucher</button></div></dialog>
-<script src="./accounting.js?v=20261126-bill-order"></script>
+<script src="./accounting.js?v=20261210-upi-ledger"></script>
 <script src="/vendor/supabase-2.118.0.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK"></script>
 <script>
 const $=s=>document.querySelector(s), money=n=>CafeAccounting.formatMoney(n);
